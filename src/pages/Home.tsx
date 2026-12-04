@@ -5,7 +5,6 @@ export default function Home() {
   return (
     <div className="flex flex-col items-center justify-center py-20 text-center">
       <Reveal>
-        <div className="w-32 h-32 rounded-full bg-linear-to-tr from-blue-500 to-purple-600 mb-8 shadow-xl ring-4 ring-gray-100 dark:ring-gray-800" />
         <h1 className="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight text-gray-900 dark:text-white">
           <span className="text-blue-600 dark:text-blue-500 font-bold">Hi, I'm Mohammed</span>
         </h1>
@@ -13,7 +12,7 @@ export default function Home() {
 
       <Reveal>
         <p className="text-xl md:text-2xl text-gray-800 dark:text-gray-300 max-w-2xl mb-10 leading-relaxed font-medium">
-           <span className="text-blue-600 dark:text-blue-400">Data Technology student at UiS passionate about software development and scalable systems.</span>
+           <span className="text-blue-600 dark:text-blue-400">Computer Science graduate from UiS, passionate about software development and scalable systems.</span>
         </p>
       </Reveal>
 

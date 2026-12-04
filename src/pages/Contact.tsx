@@ -1,7 +1,30 @@
+import { useState } from "react";
+import type { FormEvent } from "react";
 import Reveal from "../Components/Reveal";
-import { Mail, Send, MapPin, Phone } from "lucide-react";
+import { Send, MapPin } from "lucide-react";
 
 export default function Contact() {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  // Send in the background, so the visitor stays on the site
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    setStatus("sending");
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
+  }
+
   return (
     <div className="max-w-2xl mx-auto py-10">
       <Reveal>
@@ -12,24 +35,7 @@ export default function Contact() {
       </Reveal>
 
       {/* Info Grid - Styled like Project Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-        <Reveal>
-          <div className="group flex flex-col items-center p-6 rounded-2xl bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 backdrop-blur-md hover:border-blue-500/50 transition-all duration-300 h-full shadow-sm hover:shadow-xl hover:shadow-blue-500/10">
-            <Mail className="text-blue-500 mb-3 group-hover:scale-110 transition-transform" size={24} />
-            <span className="text-sm font-bold">Email</span>
-            <a href="mailto:mohammedalomari437@gmail.com" className="text-[10px] font-bold text-gray-500 dark:text-gray-400 hover:text-blue-500 transition-colors truncate w-full text-center mt-1">
-              mohammedalomari437@gmail.com
-            </a>
-          </div>
-        </Reveal>
-
-        <Reveal>
-          <div className="group flex flex-col items-center p-6 rounded-2xl bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 backdrop-blur-md hover:border-blue-500/50 transition-all duration-300 h-full shadow-sm hover:shadow-xl hover:shadow-blue-500/10">
-            <Phone className="text-blue-500 mb-3 group-hover:scale-110 transition-transform" size={24} />
-            <span className="text-sm font-bold">Phone</span>
-            <span className="text-xs font-bold text-gray-500 dark:text-gray-400 mt-1">+47 409 68 072</span>
-          </div>
-        </Reveal>
+      <div className="max-w-xs mx-auto mb-12">
 
         <Reveal>
           <div className="group flex flex-col items-center p-6 rounded-2xl bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 backdrop-blur-md hover:border-blue-500/50 transition-all duration-300 h-full shadow-sm hover:shadow-xl hover:shadow-blue-500/10">
@@ -41,7 +47,7 @@ export default function Contact() {
       </div>
 
       <Reveal>
-        <form action="https://formspree.io/f/meeelkva" method="POST" className="space-y-4">
+        <form action="https://formspree.io/f/meeelkva" method="POST" onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <input 
               type="text" 
@@ -67,10 +73,15 @@ export default function Contact() {
           />
           <button 
             type="submit"
+            disabled={status === "sending"}
             className="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white font-black rounded-xl flex items-center justify-center gap-2 transition-all hover:shadow-xl hover:shadow-blue-500/20 active:scale-95 shadow-lg"
           >
-            Send Message <Send size={18} />
+            {status === "sending" ? "Sending..." : "Send Message"} <Send size={18} />
           </button>
+          <p role="status" className="text-center font-semibold">
+            {status === "sent" && "Thank you! Your message has been sent."}
+            {status === "error" && "Sorry, the message could not be sent. Please try again or contact me on LinkedIn."}
+          </p>
         </form>
       </Reveal>
     </div>

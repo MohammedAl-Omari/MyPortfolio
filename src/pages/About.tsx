@@ -18,12 +18,12 @@ const skillCategories = [
   },
   { 
     title: "DevOps & Systems", 
-    items: ["Linux", "Git", "Raspberry Pi", "MQTT", "IoT", "iperf3"], 
+    items: ["Linux", "Git", "Raspberry Pi", "MQTT", "IoT"],
     color: "group-hover:text-orange-500" 
   },
     { 
     title: "Networking & Protocols", 
-    items: ["TCP/IP", "BBRv2", "CUBIC", "iperf3", "Network Analysis", "Packet Tracing", "Cisco"], 
+    items: ["TCP/IP", "BBRv2", "CUBIC", "iperf3", "Network Analysis", "Packet Tracer", "Cisco"],
     color: "group-hover:text-cyan-500" 
   },
 ];
@@ -36,7 +36,7 @@ export default function About() {
         <section>
           <h1 className="text-4xl font-bold mb-6">About Me</h1>
           <p className="text-lg leading-relaxed max-w-3xl opacity-90">
-            I am a Data Technology student at the <span className="text-blue-500 font-semibold">University of Stavanger</span>, 
+            I am a Computer Science graduate from the <span className="text-blue-500 font-semibold">University of Stavanger</span>, 
             passionate about backend development, full-stack web applications, 
             and exploring networking and IoT technologies.
           </p>

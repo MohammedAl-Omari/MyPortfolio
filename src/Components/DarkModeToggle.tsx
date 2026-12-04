@@ -14,7 +14,7 @@ export default function DarkModeToggle() {
     } else {
       root.classList.remove("dark");
     }
-  }, []);
+  }, [isDark]);
 
   const toggleTheme = () => {
     const root = window.document.documentElement;

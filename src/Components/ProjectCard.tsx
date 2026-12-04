@@ -29,7 +29,7 @@ export default function ProjectCard({ project }: { project: Project }) {
       </div>
       
       {/* Links - Only show if at least one link exists */}
-      {(project.github || project.link) && (
+        {project.github && (
         <div className="flex gap-5 pt-4 border-t border-gray-100 dark:border-gray-800">
           {project.github && (
             <a 
@@ -40,15 +40,6 @@ export default function ProjectCard({ project }: { project: Project }) {
             >
               <Github size={18} />
               <span>Code</span>
-            </a>
-          )}
-          {project.link && (
-            <a 
-              href={project.link} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-sm font-semibold hover:text-blue-500 transition-colors"
-            >
             </a>
           )}
         </div>

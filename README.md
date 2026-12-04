@@ -1,30 +1,29 @@
-# 🚀 Mohammed Al-Omari | Portfolio
+#  Mohammed Al-Omari | Portfolio
 
-A modern, responsive portfolio website built with React 19, TypeScript, and Tailwind CSS v4. Features a sleek glassmorphism design, smooth scroll animations, and a dynamic dark/light mode toggle.
+A modern, responsive portfolio website built with React 18, TypeScript, and Tailwind CSS v4. Features a sleek glassmorphism design, smooth scroll animations, and a dynamic dark/light mode toggle.
 
 [![Live Demo](https://img.shields.io/badge/demo-live-blue?style=flat-square)](https://mohammedal-omari.github.io/MyPortfolio/#/)
 
 ##  Features
 
-- Modern UI/UX**: Glassmorphism design with backdrop blur effects
-- Dark Mode**: Seamless dark/light theme toggle with smooth transitions
-- Fully Responsive**: Optimized for all devices and screen sizes
-- Smooth Animations**: Scroll-based reveal animations using Framer Motion
-- Fast Performance**: Built with Vite for lightning-fast development and builds
-- Contact Form**: Functional contact form integrated with Formspree
-- Type-Safe**: Written in TypeScript for better code quality and developer experience
+- **Modern UI/UX**: Glassmorphism design with backdrop blur effects
+- **Dark Mode**: Dark/light theme toggle that remembers your choice
+- **Fully Responsive**: Optimized for all devices and screen sizes
+- **Smooth Animations**: Scroll-based reveal animations using the Intersection Observer API
+- **Fast Performance**: Built with Vite for lightning-fast development and builds
+- **Contact Form**: Sends messages through Formspree without leaving the page
+- **Type-Safe**: Written in TypeScript for better code quality and developer experience
 
 ##  Tech Stack
 
 ### Core
-- **React 19** - UI library
+- **React 18** - UI library
 - **TypeScript** - Type safety and better DX
 - **Vite** - Build tool and dev server
 - **React Router DOM** - Client-side routing
 
 ### Styling & UI
 - **Tailwind CSS v4** - Utility-first CSS framework
-- **Framer Motion** - Animation library for scroll reveals
 - **Lucide React** - Beautiful icon library
 
 ### Tools & Integrations
@@ -39,13 +38,12 @@ MyPortfolio/
 ├── public/              # Static assets
 ├── src/
 │   ├── Components/      # Reusable components
-│   │   ├── CounterApp.tsx
+│   │   ├── DarkModeToggle.tsx
 │   │   ├── ProjectCard.tsx
-│   │   ├── Reveal.tsx
-│   │   └── ...
+│   │   └── Reveal.tsx
 │   ├── data/           # Project data and content
 │   │   └── projects.ts
-│   ├── Pages/          # Page components
+│   ├── pages/          # Page components
 │   │   ├── Home.tsx
 │   │   ├── About.tsx
 │   │   ├── Projects.tsx
@@ -58,7 +56,6 @@ MyPortfolio/
 ├── index.html
 ├── package.json
 ├── tsconfig.json
-├── tailwind.config.js
 └── vite.config.ts
 ```
 
@@ -66,7 +63,7 @@ MyPortfolio/
 
 ### Prerequisites
 
-- **Node.js** (v18 or higher)
+- **Node.js** (20.19+ or 22.12+)
 - **npm**
 
 ### Installation
@@ -104,7 +101,6 @@ export const projects: Project[] = [
     title: "Your Project Title",
     description: "Your project description",
     tags: ["React", "TypeScript", "Tailwind"],
-    link: "https://your-project-url.com",  // Optional
     github: "https://github.com/yourusername/repo"  // Optional
   },
   // Add more projects...
@@ -113,42 +109,24 @@ export const projects: Project[] = [
 
 ### Updating Personal Information
 
-- **About page**: Edit `src/Pages/About.tsx`
-- **Contact info**: Update links in `src/Pages/Contact.tsx`
-- **Skills**: Modify skill categories in `src/Pages/About.tsx`
+- **About page and skills**: Edit `src/pages/About.tsx`
+- **Contact page**: Edit `src/pages/Contact.tsx` (location and your own Formspree form address)
+- **GitHub and LinkedIn links**: Edit `src/App.tsx`
 
 ### Customizing Theme Colors
 
-Edit `tailwind.config.js` to change color schemes:
-
-```javascript
-theme: {
-  extend: {
-    colors: {
-      // Add your custom colors here
-    }
-  }
-}
-```
+Background, text and border colors are CSS variables in `src/index.css`: `:root` is light mode and `.dark` is dark mode. Cards and buttons use Tailwind classes in the components.
 
 ##  Available Scripts
 
 | Command | Description |
 |---------|-------------|
 | `npm run dev` | Start development server |
-| `npm run build` | Build for production |
+| `npm run build` | Build for production (the script uses the Windows `copy` command) |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Check the code with ESLint |
+| `npm run deploy` | Build and publish to GitHub Pages |
 
 ##  Deployment
 
-This portfolio can be easily deployed to:
-
-
-- **GitHub Pages**
-  - Configure `vite.config.ts` with the correct base path
-  - Use `gh-pages` package for deployment
-
-
-
-- [Formspree](https://formspree.io/) - Form backend solution
-
----
+The site is hosted on **GitHub Pages**. The base path is set in `vite.config.ts`, and `npm run deploy` builds the project and publishes the `dist` folder with the `gh-pages` package.
